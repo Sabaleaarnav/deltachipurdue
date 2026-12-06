@@ -6,6 +6,7 @@
   <meta name="description" content="Explore internships, academic honors, campus leadership, and student organizations at Delta Chi at Purdue.">
   <meta name="theme-color" content="#f7f2e9">
   <title>Involvement | Delta Chi at Purdue</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <style>
     @font-face {
       font-family: "Instrument Serif";
@@ -314,7 +315,24 @@
     .detail h3 { margin-bottom: .55rem; }
     .detail p { color: var(--muted); }
     .detail-list { color: var(--muted); padding-left: 1.25rem; }
-    .detail a { color: var(--red); text-underline-offset: .25em; }
+    .map-flag {
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border: 1px solid #201b35;
+      border-radius: 4px;
+      box-shadow: 0 2px 5px #0004;
+    }
+    .map-flag::after {
+      content: "";
+      position: absolute;
+      top: 24px;
+      left: 14px;
+      width: 2px;
+      height: 9px;
+      background: #201b35;
+    }
+    .map-flag img { width: 20px; height: 20px; object-fit: contain; }
     .placements { margin-top: 1rem; padding: 0; list-style: none; }
     .placements li + li { border-top: 1px solid var(--line); }
     .placement-button {
@@ -382,9 +400,7 @@
       <section class="involvement-section" id="internships" aria-labelledby="internships-title">
         <h2 id="internships-title">Internship Map</h2>
         <div class="map-layout">
-          <iframe class="map-frame" id="placement-map" title="Internship placement map"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=-126%2C24%2C-66%2C50&amp;layer=mapnik"
-            loading="lazy"></iframe>
+          <div class="map-frame" id="placement-map" role="region" aria-label="Internship placement map"></div>
           <div class="detail">
             <h3 class="eyebrow">Internship placements</h3>
             <p id="placement-status" aria-live="polite">Internship placements haven’t been published yet.</p>
@@ -401,7 +417,6 @@
             <ul class="detail-list">
               <li>Project Manager, Boilermaker Consulting</li>
             </ul>
-            <a href="/executive-board.html">View the chapter Executive Board <span aria-hidden="true">↗</span></a>
           </div>
           <div class="detail">
             <h3 class="eyebrow">Clubs &amp; organizations</h3>
@@ -470,6 +485,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script>
     const menuToggle = document.querySelector(".menu-toggle");
     const siteNav = document.querySelector("#site-nav");
@@ -501,6 +517,7 @@
     const placements = [
       {
         employer: "West Monroe",
+        logo: "https://cdn.brandfetch.io/idZ3xTiAuZ/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1745997520769",
         role: "Technical Experience Intern",
         city: "Chicago, IL",
         latitude: 41.8781,
@@ -509,18 +526,52 @@
     ];
 
     if (placements.length) {
-      const map = document.querySelector("#placement-map");
+      const mapElement = document.querySelector("#placement-map");
+      const leaflet = window.L;
+      const map = leaflet?.map(mapElement, { scrollWheelZoom: false });
+      if (map) {
+        leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        }).addTo(map);
+        map.fitBounds(placements.map(({ latitude, longitude }) => [latitude, longitude]), {
+          padding: [36, 36],
+          maxZoom: 11,
+        });
+      } else {
+        mapElement.hidden = true;
+      }
       const list = document.querySelector("#placement-list");
       const status = document.querySelector("#placement-status");
-      status.textContent = "Select a placement to view its location.";
+      status.textContent = map ? "Select a placement to view its location." : "The map is currently unavailable.";
       list.hidden = false;
 
-      for (const { employer, role, city, term, latitude, longitude } of placements) {
+      for (const { employer, logo, role, city, term, latitude, longitude } of placements) {
+        const location = [latitude, longitude];
+        if (map) {
+          const options = { title: employer, alt: employer };
+          if (logo) {
+            const img = document.createElement("img");
+            img.src = logo;
+            img.alt = employer;
+            options.icon = leaflet.divIcon({
+              className: "map-flag",
+              html: img,
+              iconSize: [30, 25],
+              iconAnchor: [15, 33],
+              tooltipAnchor: [0, -32],
+            });
+          }
+          const tooltip = document.createElement("span");
+          tooltip.textContent = `${employer} · ${city}`;
+          leaflet.marker(location, options).addTo(map).bindTooltip(tooltip);
+        }
         const item = document.createElement("li");
         const button = document.createElement("button");
         const name = document.createElement("strong");
         const details = document.createElement("span");
         button.type = "button";
+        button.disabled = !map;
         button.className = "placement-button";
         button.setAttribute("aria-pressed", "false");
         name.textContent = employer;
@@ -533,11 +584,7 @@
           const previous = list.querySelector('[aria-pressed="true"]');
           previous?.setAttribute("aria-pressed", "false");
           button.setAttribute("aria-pressed", "true");
-          const mapUrl = new URL(map.src);
-          const bounds = [longitude - .25, latitude - .16, longitude + .25, latitude + .16];
-          mapUrl.searchParams.set("bbox", bounds.join(","));
-          mapUrl.searchParams.set("marker", [latitude, longitude].join(","));
-          map.src = mapUrl.href;
+          map.setView(location, 12);
           status.textContent = `Showing ${employer} in ${city} on the map.`;
         });
       }
