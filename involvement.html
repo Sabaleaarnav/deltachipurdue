@@ -313,6 +313,7 @@
     }
     .detail h3 { margin-bottom: .55rem; }
     .detail p { color: var(--muted); }
+    .detail-list { color: var(--muted); padding-left: 1.25rem; }
     .detail a { color: var(--red); text-underline-offset: .25em; }
     .placements { margin-top: 1rem; padding: 0; list-style: none; }
     .placements li + li { border-top: 1px solid var(--line); }
@@ -364,7 +365,7 @@
       <div class="shell hero-copy">
         <p class="eyebrow">Delta Chi at Purdue</p>
         <h1>Involvement</h1>
-        <p>Explore what our brothers do on campus, in the classroom, and through internships.</p>
+        <p>See where our brothers are from and what they do on campus, in the classroom, and through internships.</p>
       </div>
     </header>
 
@@ -373,6 +374,7 @@
         <a href="#internships">Internships</a>
         <a href="#campus">Campus involvement</a>
         <a href="#academics">Academic honors</a>
+        <a href="#hometowns">Hometowns</a>
       </div>
     </nav>
 
@@ -396,12 +398,16 @@
         <div class="detail-columns">
           <div class="detail">
             <h3 class="eyebrow">Campus leadership &amp; executive roles</h3>
-            <p>Campus leadership roles haven’t been published yet.</p>
+            <ul class="detail-list">
+              <li>Project Manager, Boilermaker Consulting</li>
+            </ul>
             <a href="/executive-board.html">View the chapter Executive Board <span aria-hidden="true">↗</span></a>
           </div>
           <div class="detail">
             <h3 class="eyebrow">Clubs &amp; organizations</h3>
-            <p>Club and organization memberships haven’t been published yet.</p>
+            <ul class="detail-list">
+              <li>Boilermaker Consulting</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -415,9 +421,17 @@
           </div>
           <div class="detail">
             <h3 class="eyebrow">Honor Roll</h3>
-            <p>Honor Roll recognitions haven’t been published yet.</p>
+            <ul class="detail-list">
+              <li>2 semesters</li>
+            </ul>
           </div>
         </div>
+      </section>
+      <section class="involvement-section" id="hometowns" aria-labelledby="hometowns-title">
+        <h2 id="hometowns-title">Hometowns</h2>
+        <ul class="detail-list">
+          <li>Mahwah, NJ</li>
+        </ul>
       </section>
     </div>
   </main>
@@ -484,8 +498,15 @@
     compactHeader.addEventListener("change", () => setMenuOpen(false));
     document.documentElement.classList.add("has-menu");
 
-    // Add published records with employer, role, city, term, latitude, and longitude.
-    const placements = [];
+    const placements = [
+      {
+        employer: "West Monroe",
+        role: "Technical Experience Intern",
+        city: "Chicago, IL",
+        latitude: 41.8781,
+        longitude: -87.6298,
+      },
+    ];
 
     if (placements.length) {
       const map = document.querySelector("#placement-map");
