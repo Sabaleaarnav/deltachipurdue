@@ -315,6 +315,31 @@
     .detail h3 { margin-bottom: .55rem; }
     .detail p { color: var(--muted); }
     .detail-list { color: var(--muted); padding-left: 1.25rem; }
+    .campus-directory {
+      display: grid;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+    .campus-directory .detail-list, .hometown-directory {
+      columns: 14rem 4;
+      column-gap: clamp(1.5rem, 4vw, 3rem);
+    }
+    .campus-directory .detail-list li { break-inside: avoid; margin-bottom: .3rem; }
+    .hometown-group {
+      break-inside: avoid;
+      border-top: 1px solid var(--line);
+      padding-top: .7rem;
+      margin-bottom: 1.1rem;
+    }
+    .hometown-group h3 {
+      color: var(--red);
+      font-size: 1rem;
+      margin-bottom: .2rem;
+    }
+    .hometown-group ul {
+      color: var(--muted);
+      padding-inline-start: 0;
+      list-style: none;
+    }
     .map-flag {
       display: grid;
       place-items: center;
@@ -412,7 +437,7 @@
 
       <section class="involvement-section" id="campus" aria-labelledby="campus-title">
         <h2 id="campus-title">Campus Involvement</h2>
-        <div class="detail-columns">
+        <div class="campus-directory">
           <div class="detail">
             <h3 class="eyebrow">Campus leadership &amp; executive roles</h3>
             <ul class="detail-list">
@@ -526,43 +551,108 @@
 
       <section class="involvement-section" id="hometowns" aria-labelledby="hometowns-title">
         <h2 id="hometowns-title">Hometowns</h2>
-        <ul class="detail-list">
-          <li>Bengaluru, India</li>
-          <li>Bluffton, IN</li>
-          <li>Crown Point, IN</li>
-          <li>Dallas, TX</li>
-          <li>Danville, CA</li>
-          <li>Delhi, India</li>
-          <li>Dubai, UAE</li>
-          <li>East Stroudsburg, PA</li>
-          <li>Elkhart, IN</li>
-          <li>Fishers, IN</li>
-          <li>Fort Wayne, IN</li>
-          <li>Franklin, WI</li>
-          <li>Greenville, IN</li>
-          <li>Greenwood, IN</li>
-          <li>Indianapolis, IN</li>
-          <li>Jasper, IN</li>
-          <li>Lexington, KY</li>
-          <li>Mahwah, NJ</li>
-          <li>Menomonee Falls, WI</li>
-          <li>Michigan City, IN</li>
-          <li>Milwaukee, WI</li>
-          <li>New Albany, IN</li>
-          <li>Orange County, CA</li>
-          <li>Peru, IN</li>
-          <li>Reno, NV</li>
-          <li>Salem, VA</li>
-          <li>San Diego, CA</li>
-          <li>San Ramon, CA</li>
-          <li>Santa Clara, CA</li>
-          <li>Surat, Gujarat, India</li>
-          <li>Tewksbury, NJ</li>
-          <li>Wayzata, MN</li>
-          <li>Westfield, IN</li>
-          <li>Wilmette, IL</li>
-          <li>Zionsville, IN</li>
-        </ul>
+        <div class="hometown-directory">
+          <div class="hometown-group">
+            <h3>California</h3>
+            <ul role="list">
+              <li>Danville</li>
+              <li>Orange County</li>
+              <li>San Diego</li>
+              <li>San Ramon</li>
+              <li>Santa Clara</li>
+            </ul>
+          </div>
+          <div class="hometown-group">
+            <h3>Illinois</h3>
+            <ul role="list">
+              <li>Wilmette</li>
+            </ul>
+          </div>
+          <div class="hometown-group">
+            <h3>Indiana</h3>
+            <ul role="list">
+              <li>Bluffton</li>
+              <li>Crown Point</li>
+              <li>Elkhart</li>
+              <li>Fishers</li>
+              <li>Fort Wayne</li>
+              <li>Greenville</li>
+              <li>Greenwood</li>
+              <li>Indianapolis</li>
+              <li>Jasper</li>
+              <li>Michigan City</li>
+              <li>New Albany</li>
+              <li>Peru</li>
+              <li>Westfield</li>
+              <li>Zionsville</li>
+            </ul>
+          </div>
+          <div class="hometown-group">
+            <h3>Kentucky</h3>
+            <ul role="list">
+              <li>Lexington</li>
+            </ul>
+          </div>
+          <div class="hometown-group">
+            <h3>Minnesota</h3>
+            <ul role="list">
+              <li>Wayzata</li>
+            </ul>
+          </div>
+          <div class="hometown-group">
+            <h3>Nevada</h3>
+            <ul role="list">
+              <li>Reno</li>
+            </ul>
+          </div>
+          <div class="hometown-group">
+            <h3>New Jersey</h3>
+            <ul role="list">
+              <li>Mahwah</li>
+              <li>Tewksbury</li>
+            </ul>
+          </div>
+          <div class="hometown-group">
+            <h3>Pennsylvania</h3>
+            <ul role="list">
+              <li>East Stroudsburg</li>
+            </ul>
+          </div>
+          <div class="hometown-group">
+            <h3>Texas</h3>
+            <ul role="list">
+              <li>Dallas</li>
+            </ul>
+          </div>
+          <div class="hometown-group">
+            <h3>Virginia</h3>
+            <ul role="list">
+              <li>Salem</li>
+            </ul>
+          </div>
+          <div class="hometown-group">
+            <h3>Wisconsin</h3>
+            <ul role="list">
+              <li>Franklin</li>
+              <li>Menomonee Falls</li>
+              <li>Milwaukee</li>
+            </ul>
+          </div>
+          <div class="hometown-group">
+            <h3>India</h3>
+            <ul role="list">
+              <li>Bengaluru</li>
+              <li>Delhi</li>
+              <li>Surat</li>
+            </ul>
+          </div>
+          <div class="hometown-group">
+            <h3>United Arab Emirates</h3>
+            <ul role="list">
+              <li>Dubai</li>
+            </ul>
+          </div>
+        </div>
       </section>
     </div>
   </main>
