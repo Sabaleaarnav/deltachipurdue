@@ -345,7 +345,8 @@
       text-align: left;
       cursor: pointer;
     }
-    .placement-button[aria-pressed="true"] strong, .placement-button:hover strong {
+    .placement-button:disabled { cursor: default; }
+    .placement-button[aria-pressed="true"] strong, .placement-button:enabled:hover strong {
       text-decoration: underline;
       text-underline-offset: .2em;
     }
@@ -398,13 +399,13 @@
 
     <div class="shell">
       <section class="involvement-section" id="internships" aria-labelledby="internships-title">
-        <h2 id="internships-title">Internship Map</h2>
+        <h2 id="internships-title">Internships &amp; Work Experience</h2>
         <div class="map-layout">
-          <div class="map-frame" id="placement-map" role="region" aria-label="Internship placement map"></div>
+          <div class="map-frame" id="placement-map" role="region" aria-label="Internship and work experience map"></div>
           <div class="detail">
-            <h3 class="eyebrow">Internship placements</h3>
-            <p id="placement-status" aria-live="polite">Internship placements haven’t been published yet.</p>
-            <ul class="placements" id="placement-list" aria-label="Internship placements" hidden></ul>
+            <h3 class="eyebrow">Internships and work experience</h3>
+            <p id="placement-status" aria-live="polite">Loading internships and work experience…</p>
+            <ul class="placements" id="placement-list" aria-label="Internships and work experience" hidden></ul>
           </div>
         </div>
       </section>
@@ -415,13 +416,90 @@
           <div class="detail">
             <h3 class="eyebrow">Campus leadership &amp; executive roles</h3>
             <ul class="detail-list">
+              <li>Banquet Chair, Beta Tau</li>
+              <li>Developer, Sigapp</li>
+              <li>Event Coordinator and DJ, Up &amp; Up</li>
+              <li>Event Coordinator, First-Generation Programming</li>
+              <li>Executive Role, Autonomous Motorsport Purdue</li>
+              <li>Executive Role, EPICS</li>
+              <li>Growth Lead, PoliStock</li>
+              <li>Junior Board Member, Purdue Grand Prix</li>
+              <li>Leadership Role, Community-Based Accelerator for Leadership Transformation</li>
+              <li>President, GIVE Volunteers at Purdue</li>
               <li>Project Manager, Boilermaker Consulting</li>
+              <li>Recruitment Chair</li>
+              <li>Risk Management</li>
+              <li>Robotics Programmer, National Society of Defense and Security</li>
+              <li>Secretary, Chapter House</li>
+              <li>Secretary, Reginald Racing</li>
+              <li>Social Media Manager and Treasurer, A Cause for Paws</li>
+              <li>Sports Chair, Purdue Space Program</li>
+              <li>Treasurer</li>
             </ul>
           </div>
           <div class="detail">
             <h3 class="eyebrow">Clubs &amp; organizations</h3>
             <ul class="detail-list">
-              <li>Boilermaker Consulting</li>
+              <li>3D Printed Prosthetics Club</li>
+              <li>A Cause for Paws</li>
+              <li>Aerospace and Electronic Systems Society (AESS)</li>
+              <li>ALPFA</li>
+              <li>American Pharmacists Association</li>
+              <li>American Society of Mechanical Engineers (ASME)</li>
+              <li>Asian Americans in Health</li>
+              <li>Autonomous Motorsport Purdue</li>
+              <li>Aviation Student Safety Committee</li>
+              <li>Beta Alpha Psi</li>
+              <li>Beta Tau</li>
+              <li>Boiler Book Club</li>
+              <li>Boiler Catholics</li>
+              <li>Boilermaker Consulting (BMC)</li>
+              <li>Brain Exercise Initiative</li>
+              <li>Caduceus Club</li>
+              <li>Chi Epsilon</li>
+              <li>Chinese American Student Association</li>
+              <li>Civil Engineering Ambassadors</li>
+              <li>Community-Based Accelerator for Leadership Transformation</li>
+              <li>CPFI</li>
+              <li>EPICS</li>
+              <li>F1 Club</li>
+              <li>Financial Management Association</li>
+              <li>Financial Planning Association</li>
+              <li>GIVE Volunteers at Purdue</li>
+              <li>JMHC Honors Mentors</li>
+              <li>Larsen Leaders Academy</li>
+              <li>Longboarding Club</li>
+              <li>MRPU</li>
+              <li>National Society of Defense and Security</li>
+              <li>Nutrition Society</li>
+              <li>Omega Chi Epsilon</li>
+              <li>Outing Club</li>
+              <li>Pickleball Club</li>
+              <li>PMU</li>
+              <li>Professional Asian Pilots Association</li>
+              <li>Purdue Accounting Association</li>
+              <li>Purdue Actuarial Club</li>
+              <li>Purdue Grand Prix</li>
+              <li>Purdue History Organization</li>
+              <li>Purdue Hive</li>
+              <li>Purdue Karate Club</li>
+              <li>Purdue Planetary Robotics</li>
+              <li>Purdue Pre-Vet Medical Association</li>
+              <li>Purdue Real Estate Society</li>
+              <li>Purdue Ski and Snowboard Club</li>
+              <li>Purdue Space Program</li>
+              <li>Purdue University Dance Marathon</li>
+              <li>Purdue Water Ski Club</li>
+              <li>PURPL (including Turbofan)</li>
+              <li>Reginald Racing</li>
+              <li>Run Club</li>
+              <li>SALT</li>
+              <li>Sigapp</li>
+              <li>Sling</li>
+              <li>Space Biomedical Systems</li>
+              <li>Undergraduate Research</li>
+              <li>Up &amp; Up</li>
+              <li>VAW Purdue</li>
             </ul>
           </div>
         </div>
@@ -432,20 +510,58 @@
         <div class="detail-columns">
           <div class="detail">
             <h3 class="eyebrow">Dean’s List</h3>
-            <p>Dean’s List recognitions haven’t been published yet.</p>
+            <p>17 survey respondents reported making the Dean’s List.</p>
+          </div>
+          <div class="detail">
+            <h3 class="eyebrow">Semester Honors</h3>
+            <p>9 survey respondents reported earning Semester Honors.</p>
           </div>
           <div class="detail">
             <h3 class="eyebrow">Honor Roll</h3>
-            <ul class="detail-list">
-              <li>2 semesters</li>
-            </ul>
+            <p>1 survey respondent reported making the Honor Roll.</p>
+            <p>A previously published entry reported two semesters on the Honor Roll.</p>
           </div>
         </div>
       </section>
+
       <section class="involvement-section" id="hometowns" aria-labelledby="hometowns-title">
         <h2 id="hometowns-title">Hometowns</h2>
         <ul class="detail-list">
+          <li>Bengaluru, India</li>
+          <li>Bluffton, IN</li>
+          <li>Crown Point, IN</li>
+          <li>Dallas, TX</li>
+          <li>Danville, CA</li>
+          <li>Delhi, India</li>
+          <li>Dubai, UAE</li>
+          <li>East Stroudsburg, PA</li>
+          <li>Elkhart, IN</li>
+          <li>Fishers, IN</li>
+          <li>Fort Wayne, IN</li>
+          <li>Franklin, WI</li>
+          <li>Greenville, IN</li>
+          <li>Greenwood, IN</li>
+          <li>Indianapolis, IN</li>
+          <li>Jasper, IN</li>
+          <li>Lexington, KY</li>
           <li>Mahwah, NJ</li>
+          <li>Menomonee Falls, WI</li>
+          <li>Michigan City, IN</li>
+          <li>Milwaukee, WI</li>
+          <li>New Albany, IN</li>
+          <li>Orange County, CA</li>
+          <li>Peru, IN</li>
+          <li>Reno, NV</li>
+          <li>Salem, VA</li>
+          <li>San Diego, CA</li>
+          <li>San Ramon, CA</li>
+          <li>Santa Clara, CA</li>
+          <li>Surat, Gujarat, India</li>
+          <li>Tewksbury, NJ</li>
+          <li>Wayzata, MN</li>
+          <li>Westfield, IN</li>
+          <li>Wilmette, IL</li>
+          <li>Zionsville, IN</li>
         </ul>
       </section>
     </div>
@@ -523,6 +639,19 @@
         latitude: 41.8781,
         longitude: -87.6298,
       },
+      {"employer": "ABC Pools and Spas", "role": "Pool Servicing", "city": "Bargersville, IN", "latitude": 39.5209, "longitude": -86.1678},
+      {"employer": "Cleveland-Cliffs", "role": "Electrical Engineering Intern", "city": "Burns Harbor, IN", "latitude": 41.6131, "longitude": -87.1334},
+      {"employer": "Deloitte", "role": "Audit Intern", "city": "Indianapolis, IN", "latitude": 39.7684, "longitude": -86.1581},
+      {"employer": "ECS Southeast LLP", "role": "Materials Testing Lab Intern", "term": "Summer 2026"},
+      {"employer": "Kimley-Horn", "role": "Roadway Engineering Intern", "city": "Chicago, IL", "latitude": 41.8781, "longitude": -87.6298},
+      {"employer": "Milestones Autism Center", "role": "Registered Behavior Technician", "city": "Lafayette, IN", "latitude": 40.4167, "longitude": -86.8753},
+      {"employer": "PoliStock", "role": "Co-founder", "city": "West Lafayette, IN", "latitude": 40.4259, "longitude": -86.9081},
+      {"employer": "Sargento", "role": "Manufacturing CI", "city": "Wisconsin"},
+      {"employer": "Shambaugh & Son", "role": "Mechanical Project Manager Intern"},
+      {"employer": "Shiel Sexton", "role": "Project Engineer", "city": "Indianapolis, IN", "latitude": 39.7684, "longitude": -86.1581},
+      {"employer": "University of Tennessee and Oak Ridge Innovation Institute", "role": "SMaRT Research Intern"},
+      {"employer": "UPS", "role": "Building and Systems Engineering Intern"},
+      {"employer": "VAW", "role": "Veterinary Intern", "city": "Cusco, Peru", "latitude": -13.532, "longitude": -71.9675},
     ];
 
     if (placements.length) {
@@ -534,7 +663,8 @@
           maxZoom: 19,
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         }).addTo(map);
-        map.fitBounds(placements.map(({ latitude, longitude }) => [latitude, longitude]), {
+        const mappedPlacements = placements.filter(({ latitude, longitude }) => Number.isFinite(latitude) && Number.isFinite(longitude));
+        map.fitBounds(mappedPlacements.map(({ latitude, longitude }) => [latitude, longitude]), {
           padding: [36, 36],
           maxZoom: 11,
         });
@@ -543,12 +673,14 @@
       }
       const list = document.querySelector("#placement-list");
       const status = document.querySelector("#placement-status");
-      status.textContent = map ? "Select a placement to view its location." : "The map is currently unavailable.";
+      status.textContent = map ? "Select a placement with a reported city to view it on the map." : "The map is currently unavailable.";
       list.hidden = false;
 
       for (const { employer, logo, role, city, term, latitude, longitude } of placements) {
         const location = [latitude, longitude];
-        if (map) {
+        const canMap = map && location.every(Number.isFinite);
+        let marker;
+        if (canMap) {
           const options = { title: employer, alt: employer };
           if (logo) {
             const img = document.createElement("img");
@@ -564,14 +696,14 @@
           }
           const tooltip = document.createElement("span");
           tooltip.textContent = `${employer} · ${city}`;
-          leaflet.marker(location, options).addTo(map).bindTooltip(tooltip);
+          marker = leaflet.marker(location, options).addTo(map).bindTooltip(tooltip);
         }
         const item = document.createElement("li");
         const button = document.createElement("button");
         const name = document.createElement("strong");
         const details = document.createElement("span");
         button.type = "button";
-        button.disabled = !map;
+        button.disabled = !canMap;
         button.className = "placement-button";
         button.setAttribute("aria-pressed", "false");
         name.textContent = employer;
@@ -580,11 +712,14 @@
         item.append(button);
         list.append(item);
 
+        if (!canMap) continue;
+
         button.addEventListener("click", () => {
           const previous = list.querySelector('[aria-pressed="true"]');
           previous?.setAttribute("aria-pressed", "false");
           button.setAttribute("aria-pressed", "true");
           map.setView(location, 12);
+          marker.openTooltip();
           status.textContent = `Showing ${employer} in ${city} on the map.`;
         });
       }
